@@ -1,0 +1,56 @@
+[
+    {
+        "id": "device_001",
+        "name": "Sensor 1",
+        "location": "Stock",
+        "status": "active",
+        "created_at": "2025-01-14T10:00:00Z",
+        "attributes": [],
+        "telemetry": []
+    },
+    {
+        "id": "1a5ae438-2a0d-442f-8cef-06709b9f5e12",
+        "name": "Sensor 2",
+        "location": "Stock",
+        "status": "active",
+        "created_at": "2026-01-21T15:56:33.457756",
+        "attributes": [],
+        "telemetry": []
+    },
+    {
+        "id": "a739d61b-6cb8-4d24-add4-a7efabf98f5f",
+        "name": "Sensor 3",
+        "location": "Stock",
+        "status": "active",
+        "created_at": "2026-01-21T16:05:18.664601",
+        "attributes": [],
+        "telemetry": []
+    },
+    {
+        "id": "08c5fe39-b0da-45b2-bcef-084ecb7b9fcd",
+        "name": "cem iyi \u00e7al\u0131\u015f",
+        "location": "Stock",
+        "status": "active",
+        "created_at": "2026-01-21T16:05:44.070379",
+        "attributes": [],
+        "telemetry": []
+    },
+    {
+        "id": "d03cac90-f37c-47e5-a4cf-8aa85e0773e3",
+        "name": null,
+        "location": "Stock",
+        "status": "active",
+        "created_at": "2026-01-21T16:09:17.845187",
+        "attributes": [],
+        "telemetry": []
+    },
+    {
+        "id": "67f3347a-dc9a-4dd9-94c1-3155ab020bba",
+        "name": "Is\u0131 Sens\u00f6r\u00fc",
+        "location": "Stock",
+        "status": "active",
+        "created_at": "2026-01-21T16:56:59.504075",
+        "attributes": [],
+        "telemetry": []
+    }
+]
