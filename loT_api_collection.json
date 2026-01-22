@@ -1,59 +1,116 @@
 {
-    "info": {
-        "name": "loT Cihaz Yönetim Projesi",
-        "description": "Sensörleri takip ettiğimiz Flask API projesi",
-        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  "info": {
+    "name": "IoT Cihaz Yönetim Projesi",
+    "description": "Sensörleri takip ettiğimiz Flask API projesi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Cihazları Listele (GET)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/devices",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "devices"]
+        }
+      }
+    },
+    {
+      "name": "Yeni Cihaz Ekle (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/devices",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "devices"]
+        }
+      }
+    },
+    {
+      "name": "Cihaz Sil (DELETE) - name URL'den",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\"\n}"
+        },
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/devices/{{name}}",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "devices", "{{name}}"],
+          "variable": [
+            { "key": "name", "value": "" }
+          ]
+        }
+      }
     },
     
-    "item": [  
-     {
-            "name":"Cihazları Listele(GET)",
-            "request":{
-                "method":"GET",
-                "url":{
-                    "raw":"http://127.0.0.1:5000/api/devices",
-                    "port":"5000",
-                    "path":["api","devices"]
+    {
+
+        "name": "Cihaz Güncelle (PUT)",
+        "request": {
+
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+                "mode": "raw",
+                "raw": "{\n  \"name\": \"\",\n  \"location\": \"\",\n  \"status\": \"\",\n  \"attributes\": [],\n  \"telemetry\": []\n}"
+            },
+            "url": {
+                "raw": "http://127.0.0.1:5000/api/devices/{{name}}",
+                "protocol": "http",
+                "host": ["127", "0", "0", "1"],
+                "port": "5000",
+                "path": ["api", "devices", "{{name}}"],
+                "variable": [
+                {
+                    "key": "name",
+                    "value": ""
                 }
+                ]
             }
-        },
-
-        {
-            "name":"Yeni cihaz ekle(POST)",
-            "request":{
-                "method":"POST",
-                "header":[
-                    {
-                        "key":"Content-Type",
-                        "value":"application/json"
-                    }
-                ],
-                "body": {
-                    "mode":"raw",
-                    "raw": "{\n  \"name\": \"Isı Sensörü\",\n  }"
-                },
-                "url": "http://127.0.0.1:5000/api/devices"
-
         }
     },
 
-
-        {
-            "name": "Cihaz Sil(DELETE)",
-			"request": {
-				"method": "DELETE",
-				"header": [],
-				"url": {
-					"raw": "http://127.0.0.1:5000/api/devices/Isı Sensörü",
-					"protocol": "http",
-					"host": [ "127", "0", "0", "1" ],
-					"port": "5000",
-					"path": [ "api", "devices", "Isı Sensörü" ]
-				}
-			}
-
-
         
+    {
+      "name": "Cihaz Bilgilerini Getir (GET) - name URL'den",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:5000/api/devices/{{name}}",
+          "protocol": "http",
+          "host": ["127", "0", "0", "1"],
+          "port": "5000",
+          "path": ["api", "devices", "{{name}}"],
+          "variable": [
+            { "key": "name", "value": "" }
+          ]
         }
-    ]
+      }
+    }
+
+  ]
 }
