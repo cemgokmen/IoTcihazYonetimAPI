@@ -1,55 +1,55 @@
 [
     {
-        "id": "device_001",
-        "name": "Sensor 1",
+        "id": "dcbb9c20-15ad-4042-87a3-3b19608f3b75",
+        "name": "SENSOR-1",
         "location": "Stock",
         "status": "active",
-        "created_at": "2025-01-14T10:00:00Z",
+        "created_at": "2026-01-22T17:12:57.831188",
         "attributes": [],
         "telemetry": []
     },
     {
-        "id": "1a5ae438-2a0d-442f-8cef-06709b9f5e12",
-        "name": "Sensor 2",
-        "location": "Stock",
-        "status": "active",
-        "created_at": "2026-01-21T15:56:33.457756",
+        "id": "7b95f98c-68c6-410f-83e4-8e8662033a8d",
+        "name": "SENSOR-2",
+        "location": "",
+        "status": "",
+        "created_at": "2026-01-22T17:13:12.767134",
         "attributes": [],
         "telemetry": []
     },
     {
-        "id": "a739d61b-6cb8-4d24-add4-a7efabf98f5f",
-        "name": "Sensor 3",
+        "id": "90fc3ebe-6e1a-417d-9b3b-bb518d9567b7",
+        "name": "SENSOR-3",
         "location": "Stock",
         "status": "active",
-        "created_at": "2026-01-21T16:05:18.664601",
+        "created_at": "2026-01-22T17:13:17.122642",
         "attributes": [],
         "telemetry": []
     },
     {
-        "id": "08c5fe39-b0da-45b2-bcef-084ecb7b9fcd",
-        "name": "cem iyi \u00e7al\u0131\u015f",
+        "id": "150475c2-2cfc-4bd0-bc77-6387fe70604f",
+        "name": "SENSOR-4",
         "location": "Stock",
         "status": "active",
-        "created_at": "2026-01-21T16:05:44.070379",
+        "created_at": "2026-01-22T17:13:21.112806",
         "attributes": [],
         "telemetry": []
     },
     {
-        "id": "d03cac90-f37c-47e5-a4cf-8aa85e0773e3",
-        "name": null,
+        "id": "d7b0995b-ad57-4dd0-859f-321a1920757a",
+        "name": "SENSOR-5",
         "location": "Stock",
         "status": "active",
-        "created_at": "2026-01-21T16:09:17.845187",
+        "created_at": "2026-01-22T17:13:24.856240",
         "attributes": [],
         "telemetry": []
     },
     {
-        "id": "67f3347a-dc9a-4dd9-94c1-3155ab020bba",
-        "name": "Is\u0131 Sens\u00f6r\u00fc",
+        "id": "5628c655-0bf2-4da5-94d7-55848dfd8ee2",
+        "name": "SENSOR-6",
         "location": "Stock",
         "status": "active",
-        "created_at": "2026-01-21T16:56:59.504075",
+        "created_at": "2026-01-22T17:13:28.711927",
         "attributes": [],
         "telemetry": []
     }

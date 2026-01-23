@@ -16,8 +16,6 @@ def load_data():
     with open(database_file,'r') as f:
         return json.load(f)
 
-
-
 # ---Endpoint 1 : Listeleme (GET)---
 @app.route('/api/devices', methods=['GET'])
 def get_devices():
@@ -43,7 +41,7 @@ def create_device():
 
         template_format = {
             "id": id,
-            "name": name,
+            "name": name.upper(),
             "location": "Stock",
             "status": "active",
             "created_at": current_time,
@@ -64,27 +62,89 @@ def create_device():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-
 # --- 3. ENDPOINT: CİHAZ SİL (DELETE) ---
 @app.route('/api/devices/<string:name>', methods=['DELETE'])
 def delete_device(name):
     try:
         devices = load_data()
-        # İsmi, URL'den gelen 'name' ile EŞLEŞMEYENLERİ yeni listeye alıyoruz.
-        # (Yani eşleşeni dışarıda bırakarak silmiş oluyoruz)
-        updated_devices = [device for device in devices if device["name"] != name]
-        # Eğer liste boyutu değişmediyse, o isimde cihaz yok demektir
-        if len(devices) == len(updated_devices):
-            return jsonify({"error": "Bu isimde cihaz bulunamadi"}), 404
-        # Dosyayı senin kodundaki 'create_device' fonksiyonunla aynı yöntemle açıp güncelliyoruz
+        
+
+        for device in devices:
+            if device["name"] == name:
+                devices.remove(device)
+                with open(database_file, 'w') as f:
+                    json.dump(devices, f, indent=4)
+                return jsonify({"message": "Cihaz basariyla silindi"}), 200
+        return jsonify({"error": "Cihaz bulunamadi"}), 404
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    
+
+# --- 4. ENDPOINT: CİHAZ GÜNCELLE (PUT) ---
+@app.route('/api/devices/<string:name>', methods=['PUT'])
+def update_device(name):
+    try:
+        data = request.get_json()
+        if not data:
+            return jsonify({"error": "JSON body gerekli!"}), 400
+
+        devices = load_data()
+
+        # 1) Cihazı bul
+        device_to_update = None
+        for device in devices:
+            if device["name"] == name:
+                device_to_update = device
+                break
+
+        if not device_to_update:
+            return jsonify({"error": "Cihaz bulunamadi"}), 404
+
+        # 2) Yeni name geldiyse ve başka cihaz kullanıyorsa engelle
+        new_name = data.get("name")
+        if new_name:
+            new_name = new_name.upper()
+            for d in devices:
+                if d["name"] == new_name and d is not device_to_update:
+                    return jsonify({"error": "Bu isim zaten kullaniliyor!"}), 400
+            device_to_update["name"] = new_name
+
+        # 3) Diğer alanları güncelle (geldiyse)
+        if "location" in data:
+            device_to_update["location"] = data["location"]
+
+        if "status" in data:
+            device_to_update["status"] = data["status"]
+
+        if "attributes" in data:
+            device_to_update["attributes"] = data["attributes"]
+
+        if "telemetry" in data:
+            device_to_update["telemetry"] = data["telemetry"]
+
+        # 4) Dosyaya yaz
         with open(database_file, 'w') as f:
-            json.dump(updated_devices, f, indent=4)
-            
-        return jsonify({"message": "Cihaz basariyla silindi"}), 200
+            json.dump(devices, f, indent=4)
+
+        return jsonify(device_to_update), 200
 
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+
+
+# --- 5. ENDPOINT: CİHAZ BİLGİLERİNİ GETİR (GET) ---
+@app.route('/api/devices/<string:name>', methods=['GET'])
+def get_device(name):
+    try:
+        devices = load_data()
+        for device in devices:
+            if device["name"] == name:
+                return jsonify(device), 200
+        return jsonify({"error": "Cihaz bulunamadi"}), 404
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 
 # Sunucuyu başlat
