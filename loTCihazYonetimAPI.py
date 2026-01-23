@@ -76,6 +76,7 @@ def create_device():
 @app.route('/api/devices/<string:name>', methods=['DELETE'])
 def delete_device(name):
     try:
+        name = (name or "").strip().upper()
         devices = load_data()
         
 
@@ -95,6 +96,8 @@ def delete_device(name):
 @app.route('/api/devices/<string:name>', methods=['PUT'])
 def update_device(name):
     try:
+        name = (name or "").strip().upper()
+
         data = request.get_json()
         if not data:
             return jsonify({"error": "JSON body gerekli!"}), 400
@@ -117,7 +120,7 @@ def update_device(name):
             new_name = new_name.upper()
             for d in devices:
                 if d["name"] == new_name and d is not device_to_update:
-                    return jsonify({"error": "Bu isim zaten kullaniliyor!"}), 400
+                    return jsonify({"error": "Bu isim zaten kullaniliyor!"}), 409
             device_to_update["name"] = new_name
 
         # 3) Diğer alanları güncelle (geldiyse)
@@ -144,10 +147,11 @@ def update_device(name):
 
 
 
-# --- 5. ENDPOINT: CİHAZ BİLGİLERİNİ GETİR (GET) ---
+# --- 5. ENDPOINT: TEK CİHAZ GETİR (GET) ---
 @app.route('/api/devices/<string:name>', methods=['GET'])
 def get_device(name):
     try:
+        name = (name or "").strip().upper()
         devices = load_data()
         for device in devices:
             if device["name"] == name:
