@@ -27,17 +27,29 @@ def get_devices():
 # --- 2. ENDPOINT: YENİ CİHAZ EKLE (POST) ---
 @app.route('/api/devices', methods=['POST'])
 def create_device():
-    new_device = request.get_json()
-    name = new_device.get("name")
+    new_device = request.get_json() or {}
+    name = (new_device.get("name") or "").strip().upper()
 
     if not name:
         return jsonify({"error": "Cihaz ismi gerekli!"}), 400
 
     try:
+        devices = load_data()
+
+        # Aynı isim kontrolü (case-insensitive + boşluk kırpma)
+        normalized_name = name.lower()
+        for d in devices:
+            existing_name = (d.get("name") or "").strip().lower()
+            if existing_name == normalized_name:
+                return jsonify({
+                    "error": "Bu isim zaten kullaniliyor!",
+                    "field": "name",
+                    "value": name
+                }), 409
+            
+
         current_time = datetime.datetime.now().isoformat()
         id=str(uuid.uuid4())
-
-        devices = load_data()
 
         template_format = {
             "id": id,
@@ -49,16 +61,14 @@ def create_device():
             "telemetry": []
         }
         
-        for d in devices:
-            if d["name"] == name:
-                return jsonify({"error": "Bu isim zaten kullaniliyor!"}), 400
-
+       
         devices.append(template_format)
     
         with open(database_file, 'w') as f:
             json.dump(devices, f, indent=4)
         
         return jsonify(template_format), 200
+    
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
