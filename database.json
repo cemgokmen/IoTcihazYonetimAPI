@@ -23,8 +23,28 @@
         "location": "Stock",
         "status": "active",
         "created_at": "2026-01-22T17:13:17.122642",
-        "attributes": [],
-        "telemetry": []
+        "attributes": [
+            {
+                "key": "{{key}}",
+                "value": "1.0.4"
+            },
+            {
+                "key": "firmware_version",
+                "value": "1.0.6"
+            }
+        ],
+        "telemetry": [
+            {
+                "type": "temperature",
+                "value": 23.6,
+                "timestamp": "2026-01-26T15:09:41.940632"
+            },
+            {
+                "type": "temperature",
+                "value": 23.8,
+                "timestamp": "2026-01-26T15:09:50.587493"
+            }
+        ]
     },
     {
         "id": "150475c2-2cfc-4bd0-bc77-6387fe70604f",
@@ -104,6 +124,33 @@
         "location": "Stock",
         "status": "active",
         "created_at": "2026-01-23T15:07:21.041082",
+        "attributes": [],
+        "telemetry": []
+    },
+    {
+        "id": "506d3198-466f-4a98-a610-4f19292c13fb",
+        "name": "SENSOR-14",
+        "location": "Stock",
+        "status": "active",
+        "created_at": "2026-01-26T09:00:19.656088",
+        "attributes": [],
+        "telemetry": []
+    },
+    {
+        "id": "316453fc-2642-419d-9e76-e1e27504047d",
+        "name": "SENSOR-15",
+        "location": "Stock",
+        "status": "active",
+        "created_at": "2026-01-26T09:00:25.924203",
+        "attributes": [],
+        "telemetry": []
+    },
+    {
+        "id": "b4eedc5e-4861-42e8-a393-8ec44477002f",
+        "name": "SENSOR-7",
+        "location": "Stock",
+        "status": "active",
+        "created_at": "2026-01-26T09:00:51.763041",
         "attributes": [],
         "telemetry": []
     }
