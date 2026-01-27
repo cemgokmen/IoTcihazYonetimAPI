@@ -110,7 +110,159 @@
           ]
         }
       }
+    },
+    {
+  "name": "Attribute Upsert (PUT) - key URL'den",
+  "request": {
+    "method": "PUT",
+    "header": [
+      { "key": "Content-Type", "value": "application/json" }
+    ],
+    "body": {
+      "mode": "raw",
+      "raw": "{\n  \"value\": \"1.0.4\"\n}"
+    },
+    "url": {
+      "raw": "http://127.0.0.1:5000/api/devices/{{name}}/attributes/{{key}}",
+      "protocol": "http",
+      "host": ["127", "0", "0", "1"],
+      "port": "5000",
+      "path": ["api", "devices", "{{name}}", "attributes", "{{key}}"],
+      "variable": [
+        { "key": "name", "value": "SENSOR-3" },
+        { "key": "key", "value": "firmware_version" }
+      ]
     }
+  }
+},
+{
+  "name": "Attributes Listele (GET)",
+  "request": {
+    "method": "GET",
+    "url": {
+      "raw": "http://127.0.0.1:5000/api/devices/{{name}}/attributes",
+      "protocol": "http",
+      "host": ["127", "0", "0", "1"],
+      "port": "5000",
+      "path": ["api", "devices", "{{name}}", "attributes"],
+      "variable": [
+        { "key": "name", "value": "SENSOR-3" }
+      ]
+    }
+  }
+},
+{
+  "name": "Tek Attribute Getir (GET) - key URL'den",
+  "request": {
+    "method": "GET",
+    "url": {
+      "raw": "http://127.0.0.1:5000/api/devices/{{name}}/attributes/{{key}}",
+      "protocol": "http",
+      "host": ["127", "0", "0", "1"],
+      "port": "5000",
+      "path": ["api", "devices", "{{name}}", "attributes", "{{key}}"],
+      "variable": [
+        { "key": "name", "value": "SENSOR-3" },
+        { "key": "key", "value": "firmware_version" }
+      ]
+    }
+  }
+},
+{
+  "name": "Attribute Sil (DELETE) - key URL'den",
+  "request": {
+    "method": "DELETE",
+    "url": {
+      "raw": "http://127.0.0.1:5000/api/devices/{{name}}/attributes/{{key}}",
+      "protocol": "http",
+      "host": ["127", "0", "0", "1"],
+      "port": "5000",
+      "path": ["api", "devices", "{{name}}", "attributes", "{{key}}"],
+      "variable": [
+        { "key": "name", "value": "SENSOR-3" },
+        { "key": "key", "value": "firmware_version" }
+      ]
+    }
+  }
+},
+{
+  "name": "Telemetry Ekle (POST)",
+  "request": {
+    "method": "POST",
+    "header": [
+      { "key": "Content-Type", "value": "application/json" }
+    ],
+    "body": {
+      "mode": "raw",
+      "raw": "{\n  \"type\": \"temperature\",\n  \"value\": 23.6\n}"
+    },
+    "url": {
+      "raw": "http://127.0.0.1:5000/api/devices/{{name}}/telemetry",
+      "protocol": "http",
+      "host": ["127", "0", "0", "1"],
+      "port": "5000",
+      "path": ["api", "devices", "{{name}}", "telemetry"],
+      "variable": [
+        { "key": "name", "value": "SENSOR-3" }
+      ]
+    }
+  }
+},
+{
+  "name": "Telemetry Listele (GET) - type & limit",
+  "request": {
+    "method": "GET",
+    "url": {
+      "raw": "http://127.0.0.1:5000/api/devices/{{name}}/telemetry?type=temperature&limit=10",
+      "protocol": "http",
+      "host": ["127", "0", "0", "1"],
+      "port": "5000",
+      "path": ["api", "devices", "{{name}}", "telemetry"],
+      "query": [
+        { "key": "type", "value": "temperature" },
+        { "key": "limit", "value": "10" }
+      ],
+      "variable": [
+        { "key": "name", "value": "SENSOR-3" }
+      ]
+    }
+  }
+},
+{
+  "name": "Telemetry Latest (GET)",
+  "request": {
+    "method": "GET",
+    "url": {
+      "raw": "http://127.0.0.1:5000/api/devices/{{name}}/telemetry/latest",
+      "protocol": "http",
+      "host": ["127", "0", "0", "1"],
+      "port": "5000",
+      "path": ["api", "devices", "{{name}}", "telemetry", "latest"],
+      "variable": [
+        { "key": "name", "value": "SENSOR-3" }
+      ]
+    }
+  }
+},
+{
+  "name": "Telemetry Latest by Type (GET) - type URL'den",
+  "request": {
+    "method": "GET",
+    "url": {
+      "raw": "http://127.0.0.1:5000/api/devices/{{name}}/telemetry/latest/{{type}}",
+      "protocol": "http",
+      "host": ["127", "0", "0", "1"],
+      "port": "5000",
+      "path": ["api", "devices", "{{name}}", "telemetry", "latest", "{{type}}"],
+      "variable": [
+        { "key": "name", "value": "SENSOR-3" },
+        { "key": "type", "value": "temperature" }
+      ]
+    }
+  }
+}
+
+
 
   ]
 }
