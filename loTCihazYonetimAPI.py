@@ -1,16 +1,51 @@
 from flask import Flask, request, jsonify
+from flasgger import Swagger, swag_from
 import json
 import os
 import datetime
 import uuid
 
 app = Flask(__name__)  # Uygulamamızı başlatıyoruz
+swagger = Swagger(app)
 database_file = 'database.json'  # Veritabanı dosyamızın adı (Sabit değişken)
+common_responses = {
+    400: {
+        "description": "Bad Request",
+        "schema": {
+            "type": "object",
+            "properties": {"error": {"type": "string"}}
+        },
+        "examples": {"application/json": {"error": "JSON body gerekli!"}}
+    },
+    404: {
+        "description": "Not Found",
+        "schema": {
+            "type": "object",
+            "properties": {"error": {"type": "string"}}
+        },
+        "examples": {"application/json": {"error": "Cihaz bulunamadi"}}
+    },
+    409: {
+        "description": "Conflict",
+        "schema": {
+            "type": "object",
+            "properties": {"error": {"type": "string"}}
+        },
+        "examples": {"application/json": {"error": "Bu isim zaten kullaniliyor!"}}
+    },
+    500: {
+        "description": "Internal Server Error",
+        "schema": {
+            "type": "object",
+            "properties": {"error": {"type": "string"}}
+        }
+    }
+}
 
 # --- YARDIMCI FONKSİYONLAR ---
 # Bu fonksiyonlar kod tekrarını önler (DRY Prensibi)
 
-def load_data():
+def load_data():  #Json dosyasını okur ordaki veriyi python list döner
     if not os.path.exists(database_file):
         return[]
     with open(database_file,'r') as f:
@@ -28,15 +63,25 @@ def find_device_by_name(devices, name):
     return None
 
 
-# ---Endpoint 1 : Listeleme (GET)---
-@app.route('/api/devices', methods=['GET'])
-def get_devices():
-    
-    devices = load_data() #1. dosyadan veriyi çek
-    return jsonify(devices), 200 # 2. JSON olarak kullanıcıya sun (200: OK)
+# --- 1) ENDPOINT: YENİ CİHAZ EKLE (POST) ---
+@swag_from ({
+    "tags": ["Devices"],
+    "summary": "Create new device",
+    "parameters": [
+        {
+            "name": "name",
+            "in": "formData",
+            "type": "string",
+            "required": True,
+            "description": "Cihaz ismi"
+        }
+    ],
+    "responses":{
+        "200":{"description": "Device created successfully"},
+        **common_responses
+    }
+})
 
-
-# --- 2. ENDPOINT: YENİ CİHAZ EKLE (POST) ---
 @app.route('/api/devices', methods=['POST'])
 def create_device():
     new_device = request.get_json() or {}
@@ -84,13 +129,32 @@ def create_device():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-# --- 3. ENDPOINT: CİHAZ SİL (DELETE) ---
+# --- 2. ENDPOINT: CİHAZ SİL (DELETE) ---
+@swag_from ({
+    "tags": ["Devices"],
+    "summary": "Delete device by name",
+    "parameters": [
+        {
+            "name": "name",
+            "in": "path",
+            "type": "string",
+            "required": True,
+            "description": "Cihaz ismi"
+        }
+    ],
+    "responses":{
+        "200":{"description": "Device deleted successfully"},
+        **common_responses
+    }
+})
+
 @app.route('/api/devices/<string:name>', methods=['DELETE'])
 def delete_device(name):
     try:
         name = (name or "").strip().upper()
         devices = load_data()
-        
+        if name == "":
+            return jsonify({"error": "Cihaz ismi gerekli!"}), 400
 
         for device in devices:
             if device["name"] == name:
@@ -104,7 +168,27 @@ def delete_device(name):
         return jsonify({"error": str(e)}), 500
     
 
-# --- 4. ENDPOINT: CİHAZ GÜNCELLE (PUT) ---
+# --- 3. ENDPOINT: CİHAZ GÜNCELLE (PUT) ---
+@swag_from ({
+    "tags": ["Devices"],
+    "summary": "update device by name",
+    "parameters":[
+        {
+            "name": "name",
+            "in": "formData",
+            "type": "string",
+            "required": True,   
+            "description": "Cihaz ismi"
+        }
+    
+    ],
+    "responses":{
+        "200":{"description": "Device updated successfully"},
+        **common_responses
+    }
+
+})
+
 @app.route('/api/devices/<string:name>', methods=['PUT'])
 def update_device(name):
     try:
@@ -159,22 +243,63 @@ def update_device(name):
 
 
 
-# --- 5. ENDPOINT: TEK CİHAZ GETİR (GET) ---
+# --- 4. ENDPOINT:  CİHAZ GETİR (GET) ---
+@swag_from ({
+    "tags": ["Devices"],
+    "summary": "Get device by name (if name is empty returns all devices)",
+    "parameters": [
+        {
+            "name": "name",
+            "in": "path",
+            "type": "string",
+            "description": "Cihaz ismi (boşsa tüm cihazları döner)"
+        }
+    ],
+    "responses": {
+        "200": {"description": "Device details or list of devices"},
+        **common_responses
+    }
+})
+
+@app.route('/api/devices/', methods=['GET'])
 @app.route('/api/devices/<string:name>', methods=['GET'])
-def get_device(name):
+def get_device(name=None):
     try:
         name = (name or "").strip().upper()
         devices = load_data()
+
+        if not name:
+            return jsonify(devices), 200  # name yoksa tüm cihazlar
+
         for device in devices:
             if device["name"] == name:
                 return jsonify(device), 200
+
         return jsonify({"error": "Cihaz bulunamadi"}), 404
+
     except Exception as e:
         return jsonify({"error": str(e)}), 500
     
 # ETTRIBUTES ENDPOINTLERI
 
 # 1)--- PUT /api/devices/<name>/attributes/<key> (Add/Update tek attribute ---
+@swag_from({
+    "tags": ["Attributes"],
+    "summary" : "Add or update single attribute",
+    "parameters": [
+        {
+            "name": "name",
+            "in":"formData",
+            "type":"string",
+            "required":True,
+            "description":"Cihaz ismi" 
+        }
+    ],
+    "responses": {
+        "200": {"description": "Attribute saved successfully"},
+        **common_responses
+    }
+})
 
 @app.route('/api/devices/<string:name>/attributes/<string:key>', methods=['PUT'])
 def upsert_attribute(name, key):
@@ -222,7 +347,22 @@ def upsert_attribute(name, key):
         return jsonify({"error": str(e)}), 500
 
 #  2)--- GET /api/devices/<name>/attributes (List attributes) ---
-
+@swag_from({
+    "tags": ["Attributes"],
+    "summary": "List all attributes of a device",
+    "parameters":  [
+        {
+            "name": "name",
+            "in": "path",
+            "type": "string",
+            "description": "Cihaz ismi"
+        }
+    ],
+    "responses": {
+        "200": {"description": "Telemetry list (newest first)"},
+        **common_responses
+    }
+})
 @app.route('/api/devices/<string:name>/attributes', methods=['GET'])
 def list_attributes(name):
     try:
@@ -246,6 +386,30 @@ def list_attributes(name):
 
     
 # 3) --- GET /api/devices/<name>/attributes/<key> (Get single) ---
+@swag_from({
+    "tags": ["Attributes"],
+    "summary": "Get single attribute by key",
+    "parameters": [
+        {
+            "name": "name",
+            "in": "path",
+            "type": "string",
+            "required": True,
+            "description": "Cihaz ismi"
+        },
+        {
+            "name": "key",
+            "in": "path",
+            "type": "string",
+            "required": True,
+            "description": "Attribute key"
+        }
+    ],
+    "responses": {
+        "200": {"description": "Attribute details"},
+        **common_responses
+    }
+})
 
 @app.route('/api/devices/<string:name>/attributes/<string:key>', methods=['GET'])
 def get_attribute(name, key):
@@ -268,6 +432,30 @@ def get_attribute(name, key):
 
 
 # 4) --- DELETE /api/devices/<name>/attributes/<key> (Delete) ---
+@swag_from({
+    "tags": ["Attributes"],
+    "summary": "Delete single attribute by key",
+    "parameters": [
+        {
+            "name": "name",
+            "in": "path",
+            "type": "string",
+            "required": True,
+            "description": "Cihaz ismi"
+        },
+        {
+            "name": "key",
+            "in": "path",
+            "type": "string",
+            "required": True,
+            "description": "Attribute key"
+        }
+    ],
+    "responses": {
+        "200": {"description": "Attribute deleted successfully"},
+        **common_responses
+    }
+})
 
 @app.route('/api/devices/<string:name>/attributes/<string:key>', methods=['DELETE'])
 def delete_attribute(name, key):
@@ -304,6 +492,36 @@ def delete_attribute(name, key):
 # TELEMETRY ENDPOİNTLERİ
 
 # 1) --- POST /api/devices/<name>/telemetry (Add telemetry, timestamp backend) ---
+@swag_from({
+    "tags": ["Telemetry"],
+    "summary": "Add telemetry data to a device",
+    "parameters": [
+        {
+            "name": "name",
+            "in": "formData",
+            "type": "string",
+            "required": True,
+            "description": "Cihaz ismi"
+        },
+        {
+            "name": "body",
+            "in": "body",
+            "required": True,
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "type": {"type": "string", "description": "Telemetry type"},
+                    "value": {"type": "string", "description": "Telemetry value"}
+                },
+                "required": ["type", "value"]
+            }
+        }
+    ],
+    "responses": {
+        "201": {"description": "Telemetry added successfully"},
+        **common_responses
+    }
+})
 
 @app.route('/api/devices/<string:name>/telemetry', methods=['POST'])
 def add_telemetry(name):
@@ -344,6 +562,34 @@ def add_telemetry(name):
 
 
 # 2) --- GET /api/devices/<name>/telemetry?type=...&limit=... (List history + filtre) ---
+@swag_from({
+    "tags": ["Telemetry"],
+    "summary": "List telemetry data with optional filtering",
+    "parameters": [
+        {
+            "name": "name",
+            "in": "path",
+            "type": "string",
+            "description": "Cihaz ismi"
+        },
+        {
+            "name": "type",
+            "in": "query",
+            "type": "string",
+            "description": "Filter by telemetry type"
+        },
+        {
+            "name": "limit",
+            "in": "query",
+            "type": "integer",
+            "description": "Limit number of results"
+        }
+    ],
+    "responses": {
+        "200": {"description": "Telemetry list (newest first)"},
+        **common_responses
+    }
+})
 
 @app.route('/api/devices/<string:name>/telemetry', methods=['GET'])
 def list_telemetry(name):
@@ -383,6 +629,22 @@ def list_telemetry(name):
         return jsonify({"error": str(e)}), 500
 
 # 3) --- GET /api/devices/<name>/telemetry/latest (En son telemetry) ---
+@swag_from({
+    "tags": ["Telemetry"],
+    "summary": "Get latest telemetry data",
+    "parameters": [
+        {
+            "name": "name",
+            "in": "path",
+            "type": "string",
+            "description": "Cihaz ismi"
+        }
+    ],
+    "responses": {
+        "200": {"description": "Latest telemetry data"},
+        **common_responses
+    }
+})
 
 @app.route('/api/devices/<string:name>/telemetry/latest', methods=['GET'])
 def latest_telemetry(name):
@@ -403,6 +665,28 @@ def latest_telemetry(name):
         return jsonify({"error": str(e)}), 500
 
 # 4) --- GET /api/devices/<name>/telemetry/latest/<type> (Type’a göre en son) ---
+@swag_from({
+    "tags": ["Telemetry"],
+    "summary": "Get latest telemetry data by type",
+    "parameters": [
+        {
+            "name": "name",
+            "in": "path",
+            "type": "string",
+            "description": "Cihaz ismi"
+        },
+        {
+            "name": "t_type",
+            "in": "path",
+            "type": "string",
+            "description": "Telemetry type"
+        }
+    ],
+    "responses": {
+        "200": {"description": "Latest telemetry data for the specified type"},
+        **common_responses
+    }
+})
 
 @app.route('/api/devices/<string:name>/telemetry/latest/<string:t_type>', methods=['GET'])
 def latest_telemetry_by_type(name, t_type):

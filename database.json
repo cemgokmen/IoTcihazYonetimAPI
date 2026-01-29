@@ -74,19 +74,10 @@
         "telemetry": []
     },
     {
-        "id": "004325ca-615e-4b9e-81e5-97a4534e7d36",
-        "name": "SENSOR-8",
-        "location": "Stock",
-        "status": "active",
-        "created_at": "2026-01-23T11:39:48.060270",
-        "attributes": [],
-        "telemetry": []
-    },
-    {
         "id": "7350c8d1-49d2-4f96-90f9-248a5389f1ad",
         "name": "SENSOR-9",
-        "location": "Stock",
-        "status": "active",
+        "location": "",
+        "status": "",
         "created_at": "2026-01-23T11:39:52.177284",
         "attributes": [],
         "telemetry": []
@@ -146,11 +137,56 @@
         "telemetry": []
     },
     {
-        "id": "b4eedc5e-4861-42e8-a393-8ec44477002f",
-        "name": "SENSOR-7",
+        "id": "ad1958b6-10fb-4e09-b629-525927a9fc6b",
+        "name": "SENSOR-16",
         "location": "Stock",
         "status": "active",
-        "created_at": "2026-01-26T09:00:51.763041",
+        "created_at": "2026-01-28T15:25:02.625175",
+        "attributes": [],
+        "telemetry": []
+    },
+    {
+        "id": "8d1810f0-2b91-4981-b94b-f60ddee7bc5e",
+        "name": "SENSOR-17",
+        "location": "Stock",
+        "status": "active",
+        "created_at": "2026-01-28T15:25:15.848778",
+        "attributes": [],
+        "telemetry": []
+    },
+    {
+        "id": "f89020bb-e53c-41d9-8038-ea4f2d8be4b5",
+        "name": "SENSOR-18",
+        "location": "Stock",
+        "status": "active",
+        "created_at": "2026-01-28T15:25:31.136916",
+        "attributes": [],
+        "telemetry": []
+    },
+    {
+        "id": "886ad150-6edb-462a-8128-e140c627143c",
+        "name": "SENSOR-19",
+        "location": "Stock",
+        "status": "active",
+        "created_at": "2026-01-28T17:07:12.128285",
+        "attributes": [],
+        "telemetry": []
+    },
+    {
+        "id": "5aeec13b-3971-40db-a72f-91b4fcafec5d",
+        "name": "SENSOR-20",
+        "location": "",
+        "status": "",
+        "created_at": "2026-01-29T09:10:06.031162",
+        "attributes": [],
+        "telemetry": []
+    },
+    {
+        "id": "8027fb4c-2100-4009-aa97-e1db121ab40d",
+        "name": "SENSOR-21",
+        "location": "Stock",
+        "status": "active",
+        "created_at": "2026-01-29T09:23:51.358038",
         "attributes": [],
         "telemetry": []
     }
