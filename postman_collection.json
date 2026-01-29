@@ -6,19 +6,6 @@
   },
   "item": [
     {
-      "name": "Cihazları Listele (GET)",
-      "request": {
-        "method": "GET",
-        "url": {
-          "raw": "http://127.0.0.1:5000/api/devices",
-          "protocol": "http",
-          "host": ["127", "0", "0", "1"],
-          "port": "5000",
-          "path": ["api", "devices"]
-        }
-      }
-    },
-    {
       "name": "Yeni Cihaz Ekle (POST)",
       "request": {
         "method": "POST",
