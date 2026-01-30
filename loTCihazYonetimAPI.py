@@ -9,7 +9,7 @@ app = Flask(__name__)  # Uygulamamızı başlatıyoruz
 swagger = Swagger(app)
 database_file = 'database.json'  # Veritabanı dosyamızın adı (Sabit değişken)
 common_responses = {
-    400: {
+    "400": {
         "description": "Bad Request",
         "schema": {
             "type": "object",
@@ -17,7 +17,7 @@ common_responses = {
         },
         "examples": {"application/json": {"error": "JSON body gerekli!"}}
     },
-    404: {
+    "404": {
         "description": "Not Found",
         "schema": {
             "type": "object",
@@ -25,7 +25,7 @@ common_responses = {
         },
         "examples": {"application/json": {"error": "Cihaz bulunamadi"}}
     },
-    409: {
+    "409": {
         "description": "Conflict",
         "schema": {
             "type": "object",
@@ -33,7 +33,7 @@ common_responses = {
         },
         "examples": {"application/json": {"error": "Bu isim zaten kullaniliyor!"}}
     },
-    500: {
+    "500": {
         "description": "Internal Server Error",
         "schema": {
             "type": "object",
@@ -64,27 +64,36 @@ def find_device_by_name(devices, name):
 
 
 # --- 1) ENDPOINT: YENİ CİHAZ EKLE (POST) ---
-@swag_from ({
+@swag_from({
     "tags": ["Devices"],
     "summary": "Create new device",
+    "consumes": ["application/json"],
     "parameters": [
         {
-            "name": "name",
-            "in": "formData",
-            "type": "string",
+            "name": "body",
+            "in": "body",
             "required": True,
-            "description": "Cihaz ismi"
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "name": {"type": "string"},
+                    "location": {"type": "string"},
+                    "status": {"type": "string"}
+                },
+                "required": ["name"]
+            }
         }
     ],
-    "responses":{
-        "200":{"description": "Device created successfully"},
+    "responses": {
+        "200": {"description": "Device created successfully"},
         **common_responses
     }
 })
 
+
 @app.route('/api/devices', methods=['POST'])
 def create_device():
-    new_device = request.get_json() or {}
+    new_device = request.get_json(silent=True) or request.form.to_dict() or {}
     name = (new_device.get("name") or "").strip().upper()
 
     if not name:
@@ -285,14 +294,34 @@ def get_device(name=None):
 # 1)--- PUT /api/devices/<name>/attributes/<key> (Add/Update tek attribute ---
 @swag_from({
     "tags": ["Attributes"],
-    "summary" : "Add or update single attribute",
+    "summary": "Add or update single attribute",
+    "consumes": ["application/json"],
     "parameters": [
         {
             "name": "name",
-            "in":"formData",
-            "type":"string",
-            "required":True,
-            "description":"Cihaz ismi" 
+            "in": "path",
+            "type": "string",
+            "required": True,
+            "description": "Cihaz ismi"
+        },
+        {
+            "name": "key",
+            "in": "path",
+            "type": "string",
+            "required": True,
+            "description": "Attribute key"
+        },
+        {
+            "name": "body",
+            "in": "body",
+            "required": True,
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "value": {"type": "string", "description": "Attribute value"}
+                },
+                "required": ["value"]
+            }
         }
     ],
     "responses": {
@@ -301,10 +330,11 @@ def get_device(name=None):
     }
 })
 
+
 @app.route('/api/devices/<string:name>/attributes/<string:key>', methods=['PUT'])
 def upsert_attribute(name, key):
     try:
-        data = request.get_json() or {}
+        data = request.get_json(silent=True) or request.form.to_dict() or {}
         value = data.get("value")
 
         if value is None:
@@ -359,7 +389,7 @@ def upsert_attribute(name, key):
         }
     ],
     "responses": {
-        "200": {"description": "Telemetry list (newest first)"},
+        "200": {"description": "Attributes list (newest first)"},
         **common_responses
     }
 })
@@ -495,10 +525,11 @@ def delete_attribute(name, key):
 @swag_from({
     "tags": ["Telemetry"],
     "summary": "Add telemetry data to a device",
+    "consumes": ["application/json"],
     "parameters": [
         {
             "name": "name",
-            "in": "formData",
+            "in": "path",
             "type": "string",
             "required": True,
             "description": "Cihaz ismi"
@@ -510,8 +541,8 @@ def delete_attribute(name, key):
             "schema": {
                 "type": "object",
                 "properties": {
-                    "type": {"type": "string", "description": "Telemetry type"},
-                    "value": {"type": "string", "description": "Telemetry value"}
+                    "type": {"type": "string", "description": "Telemetry type (örn: temperature)"},
+                    "value": {"type": "string", "description": "Telemetry value (örn: 23.6)"}
                 },
                 "required": ["type", "value"]
             }
@@ -526,7 +557,7 @@ def delete_attribute(name, key):
 @app.route('/api/devices/<string:name>/telemetry', methods=['POST'])
 def add_telemetry(name):
     try:
-        data = request.get_json() or {}
+        data = request.get_json(silent=True) or request.form.to_dict() or {}
         t_type = (data.get("type") or "").strip()
         value = data.get("value")
 
@@ -590,7 +621,6 @@ def add_telemetry(name):
         **common_responses
     }
 })
-
 @app.route('/api/devices/<string:name>/telemetry', methods=['GET'])
 def list_telemetry(name):
     try:
@@ -645,7 +675,6 @@ def list_telemetry(name):
         **common_responses
     }
 })
-
 @app.route('/api/devices/<string:name>/telemetry/latest', methods=['GET'])
 def latest_telemetry(name):
     try:
@@ -687,7 +716,6 @@ def latest_telemetry(name):
         **common_responses
     }
 })
-
 @app.route('/api/devices/<string:name>/telemetry/latest/<string:t_type>', methods=['GET'])
 def latest_telemetry_by_type(name, t_type):
     try:
@@ -716,3 +744,6 @@ def latest_telemetry_by_type(name, t_type):
 # Sunucuyu başlat
 if __name__=='__main__':
     app.run(debug=True,port=5000)
+    
+# http://127.0.0.1:5000/apidocs/ adresinden Swagger dokümantasyonuna ulaşabilirsiniz.
+
