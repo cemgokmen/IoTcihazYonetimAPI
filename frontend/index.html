@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IoT Cihaz Yönetimi (Sade)</title>
+  <style>
+    body{font-family:Arial, sans-serif; max-width:900px; margin:20px auto; padding:0 12px}
+    input, button{padding:8px; margin:4px 0}
+    button{cursor:pointer}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .box{border:1px solid #ddd; padding:12px; margin:12px 0; border-radius:8px}
+    pre{background:#f6f6f6; padding:10px; border-radius:8px; overflow:auto}
+    .muted{color:#666; font-size:13px}
+  </style>
+</head>
+<body>
+  <h1>IoT Cihaz Yönetimi</h1>
+  <div class="muted">
+    Backend: <input id="baseUrl" value="http://127.0.0.1:5000" style="width:260px">
+    <button id="saveBase">Kaydet</button>
+    <a id="swagger" href="#" target="_blank">Swagger</a>
+  </div>
+
+  <div class="box">
+    <h2>Devices</h2>
+    <div class="row">
+      <button id="btnList">GET /api/devices/</button>
+    </div>
+
+    <div class="row">
+      <input id="newDeviceName" placeholder="Yeni cihaz name (örn: SENSOR-3)" style="flex:1">
+      <button id="btnCreate">POST /api/devices</button>
+    </div>
+
+    <div class="row">
+      <input id="deviceName" placeholder="Cihaz name (örn: SENSOR-3)" style="flex:1">
+      <button id="btnGetOne">GET /api/devices/&lt;name&gt;</button>
+      <button id="btnDelete">DELETE</button>
+    </div>
+
+    <div class="row">
+      <input id="updLocation" placeholder="location (opsiyonel)">
+      <input id="updStatus" placeholder="status (opsiyonel)">
+      <input id="updNewName" placeholder="yeni name (opsiyonel)">
+      <button id="btnUpdate">PUT</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>Attributes (Seçili cihaz: input'taki name)</h2>
+    <div class="row">
+      <input id="attrKey" placeholder="key (örn: firmware_version)">
+      <input id="attrValue" placeholder="value (örn: 1.0.4)">
+      <button id="btnAttrUpsert">PUT attribute</button>
+    </div>
+
+    <div class="row">
+      <button id="btnAttrList">GET attributes</button>
+      <button id="btnAttrGetOne">GET single</button>
+      <button id="btnAttrDelete">DELETE single</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>Telemetry (Seçili cihaz: input'taki name)</h2>
+    <div class="row">
+      <input id="telType" placeholder="type (örn: temperature)">
+      <input id="telValue" placeholder="value (örn: 23.6)">
+      <button id="btnTelAdd">POST telemetry</button>
+    </div>
+
+    <div class="row">
+      <input id="telFilterType" placeholder="liste type (opsiyonel)">
+      <input id="telLimit" placeholder="limit (opsiyonel)">
+      <button id="btnTelList">GET telemetry list</button>
+      <button id="btnTelLatest">GET latest</button>
+    </div>
+
+    <div class="row">
+      <input id="telLatestType" placeholder="latest by type (örn: temperature)">
+      <button id="btnTelLatestByType">GET latest by type</button>
+    </div>
+  </div>
+
+  <h2>Output</h2>
+  <pre id="out">Burada sonuçları göreceksin…</pre>
+
+  <script src="./app.js"></script>
+</body>
+</html>
