@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 from flasgger import Swagger, swag_from
 import json
 import os
@@ -6,6 +7,7 @@ import datetime
 import uuid
 
 app = Flask(__name__)  # Uygulamamızı başlatıyoruz
+CORS(app)
 swagger = Swagger(app)
 database_file = 'database.json'  # Veritabanı dosyamızın adı (Sabit değişken)
 common_responses = {
@@ -746,4 +748,4 @@ if __name__=='__main__':
     app.run(debug=True,port=5000)
     
 # http://127.0.0.1:5000/apidocs/ adresinden Swagger dokümantasyonuna ulaşabilirsiniz.
-
+# http://127.0.0.1:5500/ adresinden frontend arayüzüne ulaşabilirsiniz.
