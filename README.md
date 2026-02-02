@@ -49,6 +49,7 @@ IoTCihazYonetimAPI/
 - **Postman**
 
 ---
+<img width="736" height="498" alt="Ekran Resmi 2026-02-02 17 51 47" src="https://github.com/user-attachments/assets/d39ccea1-3f46-4e66-9fce-686ee3a490b2" />
 
 ## ⚙️ Installation and Run
 
