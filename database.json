@@ -107,7 +107,11 @@
         "attributes": [
             {
                 "key": "Model",
-                "value": "FW-005"
+                "value": "FW-006"
+            },
+            {
+                "key": "Test",
+                "value": "test"
             }
         ],
         "telemetry": [
@@ -115,6 +119,11 @@
                 "type": "distance_cm",
                 "value": 13,
                 "timestamp": "2026-02-02T10:11:37.357776"
+            },
+            {
+                "type": "distance_cm",
+                "value": 30,
+                "timestamp": "2026-02-02T13:52:19.556424"
             }
         ]
     }

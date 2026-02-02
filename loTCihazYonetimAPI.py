@@ -45,8 +45,6 @@ common_responses = {
 }
 
 # --- YARDIMCI FONKSİYONLAR ---
-# Bu fonksiyonlar kod tekrarını önler (DRY Prensibi)
-
 def load_data():  #Json dosyasını okur ordaki veriyi python list döner
     if not os.path.exists(database_file):
         return[]
@@ -748,4 +746,4 @@ if __name__=='__main__':
     app.run(debug=True,port=5000)
     
 # http://127.0.0.1:5000/apidocs/ adresinden Swagger dokümantasyonuna ulaşabilirsiniz.
-# http://127.0.0.1:5500/ adresinden frontend arayüzüne ulaşabilirsiniz.
+# frontendi terminalden çalıştırıp http://127.0.0.1:5500/ adresinden frontend arayüzüne ulaşabilirsiniz.
