@@ -96,7 +96,7 @@ This project was developed as part of my learning journey to understand
 backend development and REST API logic.
 ## 🖥️ Application Screenshot
 
-![IoT Device Management UI](Ekran%20Resmi%202026-02-02%2017.51.47.png)
+<img width="736" height="498" alt="Ekran Resmi 2026-02-02 17 51 47" src="https://github.com/user-attachments/assets/c9e30d24-432b-4adc-be5e-116f0a0193df" />
 
 
 
