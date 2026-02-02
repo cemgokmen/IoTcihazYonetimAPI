@@ -1,43 +1,46 @@
-# IoT Cihaz Yönetimi API
+# IoT Device Management API
 
-Bu proje, **Flask** kullanılarak geliştirilmiş basit bir **IoT cihaz yönetim API’sidir**.  
-Amaç; **REST API mantığını**, **frontend–backend iletişimini** ve **IoT veri yapısını**
-(pratik şekilde) öğrenmektir.
+This project is an **IoT Device Management API** developed using **Flask**.  
+The main goal of this project is to learn:
 
-Proje; bir backend API ve bu API’yi kullanan basit bir frontend arayüzünden oluşur.
+- REST API logic  
+- Frontend and backend communication  
+- Basic data structure used in IoT systems  
 
----
-
-## 🚀 Projenin Amacı
-
-Bu proje ile şunlar hedeflenmiştir:
-
-- REST API nedir, nasıl çalışır öğrenmek
-- HTTP metodlarını (GET, POST, PUT, DELETE) pratikte görmek
-- Frontend’in backend endpoint’leri ile nasıl haberleştiğini anlamak
-- IoT sistemlerinde kullanılan **device**, **attribute** ve **telemetry** kavramlarını öğrenmek
-- Gerçek hayata yakın, küçük ama anlamlı bir backend projesi geliştirmek
+The project includes a **backend API** and a **simple frontend interface** that uses this API.
 
 ---
 
-## 🧱 Proje Yapısı
+## 🚀 Project Aim
+
+With this project, I aimed to:
+
+- Learn what a REST API is and how it works  
+- Use HTTP methods (**GET, POST, PUT, DELETE**) in practice  
+- Understand how frontend communicates with backend endpoints  
+- Learn IoT concepts such as **device**, **attribute**, and **telemetry**  
+- Build a small but meaningful backend project close to real-life use cases  
+
+---
+
+## 🧱 Project Structure
 
 IoTCihazYonetimAPI/
 │
-├── IoTCihazYonetimAPI.py # Flask ile yazılmış backend API
-├── database.json # Cihaz verilerinin tutulduğu JSON dosyası
-├── postman_collection.json # API testleri için Postman koleksiyonu
+├── IoTCihazYonetimAPI.py # Backend API written with Flask
+├── database.json # JSON file that stores device data
+├── postman_collection.json # Postman collection for API testing
 │
 ├── frontend/
-│ ├── index.html # Basit web arayüzü
-│ ├── app.js # Frontend JavaScript (API çağrıları)
-│ └── style.css # Stil dosyası
+│ ├── index.html # Simple web interface
+│ ├── app.js # Frontend JavaScript (API requests)
+│ └── style.css # CSS styles
 │
 └── README.md
 
 ---
 
-## 🛠️ Kullanılan Teknolojiler
+## 🛠️ Technologies Used
 
 - **Python**
 - **Flask**
@@ -47,47 +50,53 @@ IoTCihazYonetimAPI/
 
 ---
 
-## ⚙️ Kurulum ve Çalıştırma
+## ⚙️ Installation and Run
 
-### 1️⃣ Gerekli paketleri yükle
+### 1️⃣ Install required packages
 
 ```bash
 pip install flask
-2️⃣ Backend’i çalıştır
+2️⃣ Run the backend
 python IoTCihazYonetimAPI.py
-Backend varsayılan olarak şu adreste çalışır:
+The backend runs on this address by default:
 http://127.0.0.1:5000
-📡 API Endpointleri (Özet)
-🔹 Cihazları Listele
+📡 API Endpoints (Summary)
+🔹 Get All Devices
 GET /api/devices
-🔹 Yeni Cihaz Ekle
+🔹 Create New Device
 POST /api/devices
 Body (JSON):
 {
   "name": "Sensor 1",
   "location": "Stock"
 }
-🔹 Tek Cihaz Getir
+🔹 Get Single Device
 GET /api/devices/<device_id>
-🔹 Cihaz Güncelle
+🔹 Update Device
 PUT /api/devices/<device_id>
-🔹 Cihaz Sil
+🔹 Delete Device
 DELETE /api/devices/<device_id>
-🧪 API Testleri
-API testleri için projede hazır bir Postman Collection bulunmaktadır:
+🧪 API Testing
+A ready-to-use Postman Collection is included in the project:
 postman_collection.json
-Bu dosyayı Postman’e import ederek tüm endpoint’leri kolayca test edebilirsiniz.
+You can import this file into Postman and test all endpoints easily.
 🌐 Frontend
-frontend/ klasörü altında bulunan basit web arayüzü:
-API’den cihazları çeker
-Backend ile HTTP istekleri üzerinden haberleşir
-Frontend–backend ilişkisini görselleştirmek amacıyla eklenmiştir
-📌 Notlar
-Bu proje eğitim ve öğrenme amaçlıdır
-Veriler basitlik adına JSON dosyasında tutulmaktadır
-Gerçek projelerde veritabanı (PostgreSQL, MongoDB vb.) kullanılması önerilir
-👤 Geliştirici
+The simple frontend inside the frontend/ folder:
+Fetches devices from the API
+Sends HTTP requests to the backend
+Helps visualize frontend–backend communication
+This interface is added only for learning purposes.
+📌 Notes
+This project is for learning and educational purposes
+Data is stored in a simple JSON file
+In real projects, a database like PostgreSQL or MongoDB should be used
+👤 Developer
 Cem Gökmen
-Bu proje, backend ve REST API mantığını öğrenme sürecinin bir parçası olarak geliştirilmiştir.
----
+This project was developed as part of my learning journey to understand
+backend development and REST API logic.
+## 🖥️ Application Screenshot
+
+![IoT Device Management UI](Ekran%20Resmi%202026-02-02%2017.51.47.png)
+
+
 
