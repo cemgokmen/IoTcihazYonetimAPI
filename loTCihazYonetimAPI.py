@@ -5,11 +5,18 @@ import json
 import os
 import datetime
 import uuid
+import psycopg2
+import psycopg2.extras
+import time
 
 app = Flask(__name__)  # Uygulamamızı başlatıyoruz
 CORS(app)
 swagger = Swagger(app)
 database_file = 'database.json'  # Veritabanı dosyamızın adı (Sabit değişken)
+DB_HOST = os.environ.get("DB_HOST", "localhost")
+DB_NAME = os.environ.get("DB_NAME", "iotdb")
+DB_USER = os.environ.get("DB_USER", "iotuser")
+DB_PASS = os.environ.get("DB_PASS", "iotsifre123")
 common_responses = {
     "400": {
         "description": "Bad Request",
@@ -45,15 +52,91 @@ common_responses = {
 }
 
 # --- YARDIMCI FONKSİYONLAR ---
-def load_data():  #Json dosyasını okur ordaki veriyi python list döner
-    if not os.path.exists(database_file):
-        return[]
-    with open(database_file,'r') as f:
-        return json.load(f)
-    
+def baglan():
+    """PostgreSQL'e baglanir. Hazir degilse birkac kez dener."""
+    for deneme in range(15):
+        try:
+            return psycopg2.connect(
+                host=DB_HOST,
+                dbname=DB_NAME,
+                user=DB_USER,
+                password=DB_PASS,
+            )
+        except psycopg2.OperationalError:
+            print(f"Veritabani hazir degil ({deneme + 1}/15)", flush=True)
+            time.sleep(2)
+    raise Exception("Veritabanina baglanilamadi")
+
+
+def load_data():
+    """Veritabanindan tum cihazlari JSON yapisinda okur."""
+    conn = baglan()
+    cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+
+    cur.execute("SELECT * FROM devices ORDER BY created_at")
+    cihazlar = [dict(satir) for satir in cur.fetchall()]
+
+    for cihaz in cihazlar:
+        cur.execute(
+            "SELECT key, value FROM attributes WHERE device_id = %s",
+            (cihaz["id"],)
+        )
+        cihaz["attributes"] = [dict(s) for s in cur.fetchall()]
+
+        cur.execute(
+            "SELECT type, value, timestamp FROM telemetry WHERE device_id = %s",
+            (cihaz["id"],)
+        )
+        cihaz["telemetry"] = [dict(s) for s in cur.fetchall()]
+
+    cur.close()
+    conn.close()
+    return cihazlar
+
+
 def save_data(devices):
-    with open(database_file, 'w') as f:
-        json.dump(devices, f, indent=4)
+    """Tum listeyi veritabanina yazar."""
+    conn = baglan()
+    cur = conn.cursor()
+
+    cur.execute("DELETE FROM telemetry")
+    cur.execute("DELETE FROM attributes")
+    cur.execute("DELETE FROM devices")
+
+    for cihaz in devices:
+        cur.execute(
+            "INSERT INTO devices (id, name, location, status, created_at) "
+            "VALUES (%s, %s, %s, %s, %s)",
+            (
+                cihaz.get("id"),
+                cihaz.get("name"),
+                cihaz.get("location"),
+                cihaz.get("status"),
+                cihaz.get("created_at"),
+            )
+        )
+
+        for attr in cihaz.get("attributes", []):
+            cur.execute(
+                "INSERT INTO attributes (device_id, key, value) VALUES (%s, %s, %s)",
+                (cihaz.get("id"), attr.get("key"), str(attr.get("value")))
+            )
+
+        for tel in cihaz.get("telemetry", []):
+            cur.execute(
+                "INSERT INTO telemetry (device_id, type, value, timestamp) "
+                "VALUES (%s, %s, %s, %s)",
+                (
+                    cihaz.get("id"),
+                    tel.get("type"),
+                    str(tel.get("value")),
+                    tel.get("timestamp"),
+                )
+            )
+
+    conn.commit()
+    cur.close()
+    conn.close()
 
 def find_device_by_name(devices, name):
     name = (name or "").strip().upper()
@@ -130,8 +213,7 @@ def create_device():
        
         devices.append(template_format)
     
-        with open(database_file, 'w') as f:
-            json.dump(devices, f, indent=4)
+        save_data(devices)
         
         return jsonify(template_format), 200
     
@@ -168,8 +250,7 @@ def delete_device(name):
         for device in devices:
             if device["name"] == name:
                 devices.remove(device)
-                with open(database_file, 'w') as f:
-                    json.dump(devices, f, indent=4)
+                save_data(devices)
                 return jsonify({"message": "Cihaz basariyla silindi"}), 200
         return jsonify({"error": "Cihaz bulunamadi"}), 404
 
@@ -242,8 +323,7 @@ def update_device(name):
             device_to_update["telemetry"] = data["telemetry"]
 
         # 4) Dosyaya yaz
-        with open(database_file, 'w') as f:
-            json.dump(devices, f, indent=4)
+        save_data(devices)
 
         return jsonify(device_to_update), 200
 
@@ -743,7 +823,7 @@ def latest_telemetry_by_type(name, t_type):
 
 # Sunucuyu başlat
 if __name__=='__main__':
-    app.run(debug=True,port=5000)
+     app.run(host="0.0.0.0", port=5000)
     
 # http://127.0.0.1:5000/apidocs/ adresinden Swagger dokümantasyonuna ulaşabilirsiniz.
 # frontendi terminalden çalıştırıp http://127.0.0.1:5500/ adresinden frontend arayüzüne ulaşabilirsiniz.
